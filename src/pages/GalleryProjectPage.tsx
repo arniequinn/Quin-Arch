@@ -7,13 +7,36 @@ import { Button } from "../components/Button";
 import { GallerySection } from "../components/gallery/GallerySection";
 import { LARGE_ROW_HEIGHTS, surfaceOf } from "../components/gallery/JustifiedGrid";
 import { FURNITURE_BY_CATEGORY, GalleryProject, SERVICE_LINKS, thumbOf } from "../data/galleryProjects";
-import { projectHref, ROUTES } from "../data/routes";
+import { BOOKING_URL, estimatorHref, projectHref, ROUTES } from "../data/routes";
 
 const SERVICE_ROUTES = {
   visualization: ROUTES.visualization,
   bim: ROUTES.bimCad,
   consultancy: ROUTES.consultancy,
 } as const;
+
+// A short next step right under the project text, so a visitor who leaves after 30 seconds still
+// meets it (the full closing section sits below a long gallery). One main action, one quiet link.
+const EarlyAction: React.FC<{ service: GalleryProject["services"][number] }> = ({ service }) => {
+  const visual = service === "visualization";
+  return (
+    <div className="mt-10 border-t border-neutral-800 pt-6">
+      <p className="text-small text-neutral-300">
+        {visual ? "Want renders like these for your own project?" : "Need drawing sets like this for your own projects?"}
+      </p>
+      <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
+        {visual ? (
+          <Button href={estimatorHref("visualization")}>Price a visualization</Button>
+        ) : (
+          <Button href={ROUTES.testSheet}>Send a test sheet</Button>
+        )}
+        <Button href={BOOKING_URL} external variant="link">
+          Book a 20-min capacity call
+        </Button>
+      </div>
+    </div>
+  );
+};
 
 // One gallery project (v3.0 §7): the cover, the text and facts, every item in the justified grid,
 // the furniture on its own where the room has it, then the related service and one closing action.
@@ -78,6 +101,7 @@ export const GalleryProjectPage: React.FC<{ project: GalleryProject }> = ({ proj
               ))}
             </dl>
           )}
+          {!isFurniture && <EarlyAction service={project.services[0]} />}
         </Container>
       </Section>
 

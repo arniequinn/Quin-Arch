@@ -125,9 +125,12 @@ export const ServicesHubPage: React.FC<ServicesHubPageProps> = ({ specialist }) 
                   "A priority 24-hour turnaround queue",
                 ]}
               />
-              <div className="mt-8">
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
                 <Button href="#contact" variant="link">
                   Discuss a retainer
+                </Button>
+                <Button href={ROUTES.archicad} variant="link">
+                  Archicad office? See Archicad drafting
                 </Button>
               </div>
             </div>

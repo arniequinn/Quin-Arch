@@ -20,6 +20,7 @@ const LINK_COLUMNS: Array<{ heading: string; links: FooterLink[] }> = [
     heading: "Services",
     links: [
       { label: "BIM / CAD Drafting", href: ROUTES.bimCad },
+      { label: "Archicad Drafting", href: ROUTES.archicad },
       { label: "Visualization", href: ROUTES.visualization },
       { label: "Consultancy", href: ROUTES.consultancy },
       { label: "Scope Estimator", href: ROUTES.scopeEstimator },
