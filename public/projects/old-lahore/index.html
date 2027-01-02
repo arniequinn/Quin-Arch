@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9LJJ2SLHF0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      // Count the live site only: not local previews, and not the owner's own devices.
+      // Open any page once with ?notrack=1 to stop counting that browser (?notrack=0 undoes it).
+      (function () {
+        var off = null;
+        try {
+          var m = location.search.match(/[?&]notrack=([01])/);
+          if (m) localStorage.setItem('qa-notrack', m[1]);
+          off = localStorage.getItem('qa-notrack');
+        } catch (e) {}
+        if (location.hostname === 'quinarch.design' && off !== '1') {
+          gtag('js', new Date());
+          gtag('config', 'G-9LJJ2SLHF0');
+        }
+      })();
+    </script>
+<meta charset="utf-8">
+<title>Old Lahore in 3D, up to 1680 | Quintessential Architecture</title>
+<meta name="description" content="Fly through a 3D model of old Lahore up to about 1680, emperor by emperor, from the Neevin Mosque to the Badshahi Mosque. Step inside the mosques and palaces, walk the streets from Delhi Gate, and read the sources behind each building.">
+<meta name="author" content="Arslan Qaiser, Quintessential Architecture">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://quinarch.design/projects/old-lahore/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" type="image/png" href="/portfolio/quin-arch-logo.png">
+<link rel="apple-touch-icon" href="/portfolio/quin-arch-logo.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quintessential Architecture">
+<meta property="og:title" content="Old Lahore in 3D, up to 1680">
+<meta property="og:description" content="Fly through a 3D model of old Lahore up to about 1680, emperor by emperor, from the Neevin Mosque to the Badshahi Mosque. Step inside the mosques and palaces, walk the streets from Delhi Gate, and read the sources behind each building.">
+<meta property="og:url" content="https://quinarch.design/projects/old-lahore/">
+<meta property="og:image" content="https://quinarch.design/projects/old-lahore/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="3D model of the court of the Wazir Khan Mosque, Lahore">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@quin_arch">
+<meta name="twitter:title" content="Old Lahore in 3D, up to 1680">
+<meta name="twitter:description" content="Fly through a 3D model of old Lahore up to about 1680, emperor by emperor, from the Neevin Mosque to the Badshahi Mosque. Step inside the mosques and palaces, walk the streets from Delhi Gate, and read the sources behind each building.">
+<meta name="twitter:image" content="https://quinarch.design/projects/old-lahore/share.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://quinarch.design/projects/old-lahore/#page","name":"Old Lahore in 3D, up to about 1680","url":"https://quinarch.design/projects/old-lahore/","isPartOf":{"@id":"https://quinarch.design/projects/#page"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://quinarch.design/"},{"@type":"ListItem","position":2,"name":"Project Library","item":"https://quinarch.design/projects/"},{"@type":"ListItem","position":3,"name":"Old Lahore","item":"https://quinarch.design/projects/old-lahore/"}]}]}
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="3D model of old Lahore. Use the arrow keys to move between places."></canvas>
+<div id="fade"></div>
+
+<header id="top">
+  <button type="button" id="b-home">Old Lahore</button>
+  <nav aria-label="Main">
+    <a id="b-site" href="/projects/#passion-projects">Quin-Arch</a>
+    <button type="button" id="b-places" aria-expanded="false" aria-controls="sheet">Places</button>
+    <button type="button" id="b-about" aria-expanded="false" aria-controls="sheet">About</button>
+    <button type="button" id="b-walk" class="main">Walk the streets</button>
+  </nav>
+</header>
+
+<div id="pins"></div>
+
+<section id="title" aria-live="polite">
+  <h1></h1>
+  <p></p>
+  <button type="button" id="b-read" hidden>Read about it</button>
+</section>
+
+<div id="step">
+  <button type="button" id="b-prev" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
+  <button type="button" id="b-next" aria-label="On"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+</div>
+
+<nav id="time" aria-label="Timeline by emperor"></nav>
+
+<p id="hint"></p>
+
+<div id="stick" hidden><i></i></div>
+<div id="gates" hidden></div>
+
+<aside id="sheet" hidden tabindex="-1">
+  <button type="button" id="b-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <div></div>
+</aside>
+
+<div id="load" role="status"><p>Old Lahore</p><i><b></b></i><span>Loading the city</span></div>
+<noscript><p>This page needs JavaScript to draw the model. <a href="/projects/">Back to the project library</a></p></noscript>
+<script type="module" src="main.js"></script>
+</body>
+</html>

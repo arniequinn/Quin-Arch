@@ -10,6 +10,7 @@ export const ROUTES = {
   visualization: `${base}services/visualization/`,
   consultancy: `${base}services/consultancy/`,
   projects: `${base}projects/`,
+  oldLahore: `${base}projects/old-lahore/`,
   caseStudies: `${base}case-studies/`,
   whyWorkWithUs: `${base}why-work-with-us/`,
   designPhilosophy: `${base}design-philosophy/`,

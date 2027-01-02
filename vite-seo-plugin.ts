@@ -23,6 +23,8 @@ const EMPTY_ROOT = '<div id="root"></div>';
 const REACT_IMAGE_PRELOAD = /<link rel="preload" as="image"[^>]*\/>/g;
 // Served by GitHub Pages for unknown URLs; prerendered like any page, but never in the sitemap.
 const NOT_FOUND_PAGE = '404.html';
+// Finished pages served as they are from public/ (own HTML, analytics tag and meta): sitemap only.
+const STATIC_PAGES = ['projects/old-lahore/'];
 
 const GA_SNIPPET = `
     <!-- Google tag (gtag.js) -->
@@ -141,6 +143,9 @@ function sitemapPlugin(): Plugin {
           const lastmod = lastCommitDate(sourcesOf(file, bundle));
           return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`;
         });
+      for (const page of STATIC_PAGES) {
+        urls.push(`  <url>\n    <loc>${SITE}/${page}</loc>\n    <lastmod>${lastCommitDate([`public/${page}`])}</lastmod>\n  </url>`);
+      }
       this.emitFile({
         type: 'asset',
         fileName: 'sitemap.xml',

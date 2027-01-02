@@ -32,6 +32,7 @@ const SECTIONS = [
   { id: "furniture", label: "Furniture & Virtual Staging" },
   { id: "drawing-sets", label: "Drawing sets" },
   { id: "bim-workflow", label: "BIM / CAD workflow" },
+  { id: "passion-projects", label: "Passion projects" },
 ];
 
 const byslug = (...slugs: string[]) => slugs.map((s) => projectBySlug(s)!).filter(Boolean);
@@ -42,7 +43,8 @@ const SubHeading: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 );
 
 // The Project Library (v3.0 §7): five sections, each with its project cards first, then the
-// remaining work in a justified grid with bold captions and a lightbox.
+// remaining work in a justified grid with bold captions and a lightbox. Passion projects close the page;
+// each is its own static page under public/projects/ (Old Lahore loads its 3D code only there).
 export const ProjectsPage: React.FC<ProjectsPageProps> = () => (
   <main className="flex-1">
     <PageHeader
@@ -146,6 +148,41 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = () => (
             <GallerySection items={group.items} />
           </div>
         ))}
+      </Container>
+    </Section>
+    <Section id="passion-projects" raised>
+      <Container>
+        <SectionHeader
+          eyebrow="Passion projects"
+          title="Old Lahore, up to 1680"
+          intro="The walled city in 3D, and how each emperor shaped it. Every building shows its story, its sources and how certain they are."
+        />
+        <Reveal className="mt-14">
+          <a
+            href={ROUTES.oldLahore}
+            className="group block overflow-hidden rounded-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400"
+            aria-label="Explore Old Lahore"
+          >
+            <img
+              src={`${import.meta.env.BASE_URL}portfolio/old-lahore-wazir-khan.webp`}
+              srcSet={`${import.meta.env.BASE_URL}portfolio/old-lahore-wazir-khan-900.webp 900w, ${import.meta.env.BASE_URL}portfolio/old-lahore-wazir-khan.webp 1600w`}
+              sizes="(min-width: 1280px) 1200px, 100vw"
+              width={1600}
+              height={900}
+              alt="Court of the Wazir Khan Mosque in the 3D model of old Lahore"
+              loading="lazy"
+              decoding="async"
+              className="h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+            />
+          </a>
+          <p className="mt-6 max-w-2xl text-body text-neutral-300">
+            Scroll to fly from place to place, step inside the mosques and palaces, or walk the streets from Delhi Gate. It
+            is a large 3D page, so the first load takes a moment, and a computer shows it best.
+          </p>
+          <Button href={ROUTES.oldLahore} variant="secondary" className="mt-6">
+            Explore Old Lahore
+          </Button>
+        </Reveal>
       </Container>
     </Section>
   </main>
